@@ -1,0 +1,66 @@
+# ============================================================
+#  VillagerRefresh - 村民刷新器 (Paper 1.20.1)
+#
+#  合成方式（工作台）：
+#     职业方块  职业方块  职业方块
+#     职业方块   木棍    职业方块
+#     职业方块  职业方块  职业方块
+#
+#  职业方块可以是：高炉、烟熏炉、制图台、酿造台、堆肥桶、木桶、
+#  制箭台、炼药锅、讲台、切石机、织布机、锻造台、砂轮。
+#  八格随意搭配，允许重复。
+#
+#  手持刷新器右键“有职业且从未交易过”的村民即可刷新他的交易，
+#  效果等同于挖掉并重新放置他的职业方块。
+# ============================================================
+
+item:
+  # 物品名称与描述，支持 & 颜色代码。
+  name: "&6村民刷新器"
+  lore:
+    - "&7右键一个&f有职业且未交易过&7的村民"
+    - "&7即可刷新他的交易"
+    - "&8(等同于拆掉并重放他的职业方块)"
+  # 附魔光效（隐藏附魔但保留发光）。
+  glow: true
+  # 自定义模型 ID，0 表示不设置。
+  custom-model-data: 0
+  # 每次使用是否消耗一个刷新器。
+  consume-on-use: false
+
+recipe:
+  # 是否注册合成配方。
+  enabled: true
+  # 一次合成产出的数量（1-64）。
+  result-amount: 1
+
+effects:
+  # 刷新成功时的音效与粒子。
+  enabled: true
+  sound: BLOCK_ENCHANTMENT_TABLE_USE
+  particle: VILLAGER_HAPPY
+
+# 同一玩家两次刷新的最短间隔（tick，20 tick = 1 秒）。0 表示无冷却。
+cooldown-ticks: 0
+
+# 刷新成功后是否自动打开该村民的交易界面（即不取消这次右键）。
+open-trade-gui: true
+
+messages:
+  prefix: "&8[&6村民刷新器&8] "
+  refreshed: "&a已刷新该村民的交易！"
+  already-traded: "&c该村民已经交易过了，交易无法再刷新。"
+  no-profession: "&c该村民没有职业，无法刷新交易。"
+  trading: "&c该村民正在与其他玩家交易，请稍后再试。"
+  no-trades: "&c无法为该村民生成新的交易。"
+  no-permission: "&c你没有权限使用村民刷新器。"
+  cooldown: "&e使用太快了，请稍后再试。"
+  received: "&a你收到了村民刷新器。"
+  given: "&a已给予 &f%player% &a× &f%amount% &a个村民刷新器。"
+  reloaded: "&a配置已重载。"
+  player-not-found: "&c找不到该玩家。"
+  player-only: "&c该命令只能由玩家执行。"
+  no-command-permission: "&c你没有权限使用该命令。"
+  help-header: "&8&m--------&r &6村民刷新器 &8&m--------"
+  help-give: "&e/%label% give [玩家] [数量] &7- 获得刷新器"
+  help-reload: "&e/%label% reload &7- 重载配置"

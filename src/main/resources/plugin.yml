@@ -1,0 +1,27 @@
+name: VillagerRefresh
+version: '${project.version}'
+main: com.minecwork.villagerrefresh.VillagerRefreshPlugin
+api-version: '1.20'
+description: Craftable villager trade refresher (Paper 1.20.1)
+author: minecwork
+
+commands:
+  villagerrefresh:
+    description: 村民刷新器相关命令
+    usage: /villagerrefresh <give|reload>
+    aliases: [vr, vrefresh, villagerrefresher]
+    permission: villagerrefresh.command
+
+permissions:
+  villagerrefresh.use:
+    description: 允许使用村民刷新器
+    default: true
+  villagerrefresh.command:
+    description: 允许使用 /villagerrefresh 命令
+    default: op
+  villagerrefresh.command.give:
+    description: 允许给予村民刷新器
+    default: op
+  villagerrefresh.command.reload:
+    description: 允许重载配置
+    default: op
